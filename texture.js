@@ -9,10 +9,12 @@ const DetailGPU=(()=>{
  in vec2 pos;
  out vec4 color;
  uniform sampler2D pano;
+ uniform sampler2D panoPrev;
  uniform sampler2DArray detail;
  uniform usampler2D addresses;
  uniform vec4 lens;
  uniform float rotation;
+ uniform float crossFadeAlpha;
  uniform vec2 grid;
  void main(){
   vec2 xy=pos*lens.xy;
@@ -28,7 +30,9 @@ const DetailGPU=(()=>{
   // so a steep view retains sharp edges near the ceiling and the floor.
   vec2 metric=vec2(max(0.,cos(lat)),1.);
   dx*=metric;dy*=metric;
-  color=textureGrad(pano,uv,dx,dy);
+  vec4 cur=textureGrad(pano,uv,dx,dy);
+  vec4 prv=textureGrad(panoPrev,uv,dx,dy);
+  color=mix(prv,cur,crossFadeAlpha);
   if(grid.x>0.){
     vec2 pt=vec2(fract(uv.x),clamp(uv.y,0.,.99999994))*grid;
     int layer=int(texelFetch(addresses,ivec2(pt),0).r)-1;

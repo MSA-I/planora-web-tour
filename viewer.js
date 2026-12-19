@@ -5,7 +5,7 @@ const scenes=HOUSE.scenes, codes=Object.keys(scenes), floors=HOUSE.floors;
 const rad=Math.PI/180, clamp=(x,a,b)=>Math.min(Math.max(x,a),b);
 const screen=$('stage');let canvas=$('panorama');
 let yaw=0,pitch=0,fov=79,zoom=1,scene,mode='',floor,generation=0,queued=false,ready=false;
-let steps=[],tipsShown=false,imageRef;
+let steps=[],tipsShown=false,imageRef,crossFadeAlpha=1,crossFadePrevTex=null,crossFadeStart=0,crossFadeDuration=300;
 const fast = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pointers=new Map(), dataCache=new Map(), waiting=new Map();
 function direct(){
@@ -49,17 +49,25 @@ function projector(){
   shader(gl.FRAGMENT_SHADER,DetailGPU.fragment);
   gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  const lens=gl.getUniformLocation(program,'lens'), rolloff=gl.getUniformLocation(program,'rotation'), tex=gl.createTexture();
+  const lens=gl.getUniformLocation(program,'lens'), rolloff=gl.getUniformLocation(program,'rotation'), tex=gl.createTexture(), texPrev=gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D,tex);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.bindTexture(gl.TEXTURE_2D,texPrev);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   const aniso=gl.getExtension('EXT_texture_filter_anisotropic');
-  if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  if(aniso){gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));gl.bindTexture(gl.TEXTURE_2D,texPrev);gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));}
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  const locPanoPrev=gl.getUniformLocation(program,'panoPrev'), locCrossFade=gl.getUniformLocation(program,'crossFadeAlpha');
   const tiles=DetailGPU.create(gl,program,load,draw);
   return {
    set(image,id){
+     if(id&&imageRef&&imageRef!==image){crossFadePrevTex=texPrev;crossFadeAlpha=1;crossFadeStart=performance.now();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,texPrev);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,imageRef);gl.generateMipmap(gl.TEXTURE_2D);}
      tiles.select(id);gl.activeTexture(gl.TEXTURE0);
      const constrain=matchMedia('(pointer:coarse)').matches||navigator.deviceMemory<=4;
      const max=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),constrain?4096:8192);
@@ -70,6 +78,8 @@ function projector(){
    paint(sx,sy,r){
      resize(Math.min(devicePixelRatio||1,2,4096/Math.max(innerWidth,innerHeight)));
      gl.viewport(0,0,canvas.width,canvas.height);
+     if(crossFadePrevTex){const t=performance.now()-crossFadeStart;crossFadeAlpha=Math.max(0,1-t/crossFadeDuration);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,texPrev);gl.uniform1i(locPanoPrev,3);gl.uniform1f(locCrossFade,crossFadeAlpha);if(crossFadeAlpha<=0)crossFadePrevTex=null;}else gl.uniform1f(locCrossFade,1.0);
+     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
      gl.uniform1f(rolloff,r);gl.uniform4f(lens,sx,sy,yaw*rad,pitch*rad);gl.drawArrays(gl.TRIANGLES,0,3);
      tiles.request(sx,sy,yaw*rad,pitch*rad,r);
    }
@@ -324,7 +334,7 @@ async function go(id,travel=false,requested=null,directView=false,photo=null){
      el.setAttribute('aria-label','מעבר אל '+label(scenes[dest]));
      el.innerHTML='<svg><use href="#direction"/></svg><span></span>';
      el.lastChild.textContent=scenes[dest].name;
-     el.onclick=()=>go(dest,true);$('sight').append(el);return [el,dest,b,p];
+     el.onclick=()=>go(dest,true);el.onpointerenter=()=>{if(dest&&!dataCache.has(dest))load(dest);};$('sight').append(el);return [el,dest,b,p];
    });
    // The terrace is a dedicated photograph. A camera icon makes the distinction clear.
    if(id==='window'&&HOUSE.album?.some(p=>p.id==='lemon')){
