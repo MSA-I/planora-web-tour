@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#29231e">
+<title>בית בשתי קומות · הדמיית 360° · Planora</title>
+<meta name="description" content="הדמיה אדריכלית של בית בשתי קומות. מהסלון הצופה לגינה אל פינת האוכל, המטבח וחדרי השינה.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:site_name" content="Planora">
+<meta property="og:title" content="בית בשתי קומות · סיור 360°">
+<meta property="og:description" content="מהסלון מול הגינה ועד חדרי השינה בקומה העליונה. סיור ב־22 נקודות מבט, עם תכניות קומה וגלריית הדמיות באור יום.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:image" content="cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="בית בשתי קומות. סיור פנורמי של Planora נפתח בסלון הצופה אל הגינה באור יום.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%232f251d'/%3E%3Cpath transform='translate(2 2)' fill='none' stroke='%23f2e6ca' stroke-width='2' d='M2 32V9l14-6 18 7v20l-8 3V14l-10-4v17l-7 3V13l7-3M16 3v7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+ <symbol id="layout" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM10 4v6M10 15v5M10 12h5M18 12h3"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="index" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/></symbol>
+ <symbol id="direction" viewBox="0 0 24 24"><path stroke-width="2.2" d="M5 15l7-7 7 7"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4q1 0 1 1v12q0 1-1 1H3q-1 0-1-1V7q0-1 1-1Z"/><circle cx="12" cy="12.8" r="4.2"/></symbol>
+ <symbol id="shareIcon" viewBox="0 0 24 24"><path d="M12 14V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12c6-10 14-10 20 0-6 10-14 10-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+<main id="stage" tabindex="0" aria-label="פנורמה. סיבוב בגרירה או במקשי החיצים, הגדלה בגלגלת העכבר או בצביטה">
+ <canvas id="panorama"></canvas><div id="sight"></div><div id="fade"></div>
+</main>
+<div id="hud">
+ <header><div class="brand" dir="ltr"><svg viewBox="0 0 36 36"><path d="M2 32V9l14-6 18 7v20l-8 3V14l-10-4v17l-7 3V13l7-3M16 3v7"/></svg> PLANORA</div>
+ <div class="place"><span id="position"></span><h1 id="title" aria-live="polite">הבית הדו־קומתי</h1></div></header>
+ <button class="glass" id="photos" aria-haspopup="dialog" title="תמונות נבחרות" hidden><svg><use href="#camera"/></svg><span>תמונות</span></button>
+ <div class="tools glass">
+ <button id="full" title="מסך מלא" aria-label="מסך מלא"><svg><use href="#expand"/></svg></button>
+ <button id="resetView" title="מבט התחלתי" aria-label="מבט התחלתי"><svg><use href="#reset"/></svg></button>
+ <button id="in" title="הגדלה" aria-label="הגדלה"><svg><use href="#plus"/></svg></button>
+ <button id="out" title="הקטנה" aria-label="הקטנה"><svg><use href="#minus"/></svg></button>
+ </div>
+ <button class="glass" id="share" title="שיתוף המבט הזה" aria-label="שיתוף המבט הזה" hidden><svg><use href="#shareIcon"/></svg></button>
+ <div id="shared" role="status" hidden>הקישור למבט הועתק</div>
+ <div id="tip">גררו כדי להביט סביבכם · בחרו בחץ למעבר לחדר אחר</div>
+ <nav class="glass" aria-label="ניווט בסיור">
+ <button title="הקודם" aria-label="המבט הקודם" id="prev"><svg class="flip"><use href="#arrow"/></svg></button>
+ <button id="rooms" aria-label="חדרים" aria-expanded="false" aria-controls="tray"><svg><use href="#index"/></svg><span>חדרים</span></button>
+ <button id="plan" aria-label="תכנית" aria-expanded="false" aria-controls="tray"><svg><use href="#layout"/></svg><span>תכנית</span></button>
+ <button title="הבא" aria-label="המבט הבא" id="next"><svg><use href="#arrow"/></svg></button>
+ </nav>
+ <aside id="tray" class="glass" hidden aria-label="בחירת מקום">
+ <div class="line"><div id="floorTabs"></div><button id="dismiss" aria-label="סגירה"><svg><use href="#close"/></svg></button></div>
+ <div id="cards"></div><div id="map" hidden></div>
+ <div class="creditLine"><span>ההדמיות והתכניות להמחשה בלבד</span><a href="credits.txt" target="_blank" rel="noopener">קרדיטים</a></div>
+ </aside>
+</div>
+<button id="clean" title="הצגת או הסתרת פקדים" aria-label="הצגת או הסתרת פקדים" aria-pressed="false" class="glass"><svg><use href="#eye"/></svg></button>
+<dialog id="linkBox" aria-labelledby="linkTitle">
+ <form method="dialog"><label id="linkTitle" for="viewLink">קישור למבט הנוכחי</label><input id="viewLink" dir="ltr" readonly><button value="done">סגירה</button></form>
+</dialog>
+<dialog id="photoPanel" aria-label="תמונות נבחרות">
+ <button class="glass" id="photoClose" aria-label="סגירה"><svg><use href="#close"/></svg></button>
+ <button class="glass" id="photoZoom" aria-label="הגדלת התמונה" aria-pressed="false" title="הגדלת התמונה"><svg><use href="#plus"/></svg></button>
+ <button class="glass" id="photoShare" aria-label="שיתוף התמונה בסיור" title="שיתוף התמונה בסיור" hidden><svg><use href="#shareIcon"/></svg></button>
+ <div id="photoShared" role="status" hidden>הקישור לתמונה הועתק</div>
+ <div id="photoImage"></div>
+ <div id="photoBar">
+  <button class="glass" id="photoPrev" aria-label="התמונה הקודמת"><svg class="flip"><use href="#arrow"/></svg></button>
+  <div id="photoCaption" aria-live="polite"><span id="photoNumber"></span><h2 id="photoName"></h2></div>
+  <button class="glass" id="photoNext" aria-label="התמונה הבאה"><svg><use href="#arrow"/></svg></button>
+ </div>
+ <div id="photoFooter"><button id="toRoom" class="glass"></button><a id="photoFile" target="_blank" rel="noopener" class="glass">לגודל מלא <span>↗</span></a></div>
+ <div id="photoRail" aria-label="רצועת תמונות"></div>
+</dialog>
+<div id="progress" role="status">טוען את הבית…</div>
+<noscript>צריך לאפשר JavaScript בדפדפן כדי לסובב את התמונה.</noscript>
+<script src="house.js"></script>
+<script src="texture.js"></script>
+<script src="zoom.js"></script>
+<script src="album.js"></script>
+<script src="viewer.js"></script>
+</body></html>

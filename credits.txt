@@ -1,0 +1,96 @@
+Planora  /  Two-storey residence
+Architectural visualization. The floor plan and design reference belong to the project.
+Material substitutions, lighting, scaling and placement are specific to this visualization.
+The rendered views contain no redistribution of library source files.
+
+Amazon Berkeley Objects (ABO), Amazon.com, CC BY 4.0
+https://amazon-berkeley-objects.s3.amazonaws.com/index.html
+https://creativecommons.org/licenses/by/4.0/
+Rivet Contemporary Curved-Back Armless Dining Chair, B07QBQCG6J
+Rivet Mid-Century Open Back Swivel Office Desk Chair, B075Z8M22B
+Ravenna Home Round Base Floor Lamp, B07MBFDWNM
+Rivet decorative cushions including velvet, lumbar and woven styles.
+Assets have been fitted to the plan and given custom finishes.
+
+Kitchen sink assembly adapted from Italian Flat by Flavio Della Tommasa, CC BY.
+Blender demo scenes, https://www.blender.org/download/demo-files/
+Cooktop adapted from Induction Cooktop Siemens EH975MD21P, archibase.net via free3D.io, for visualization.
+https://free3d.io/model/Induction-Cooktop-Siemens-EH975MD21P/bab1e1fd
+
+BlenderKit / Royalty Free assets in the owner's library
+Bed Shayndel by Nikola Matkovic. GLADSTAD by Shahram Khooshe.
+Wall hung toilet by Agustin Paternoster. Shower Set by Ricardo Soares.
+Gaggenau BO420102 by Volodymyr Shmorhun. Miele Washer and folded plaid by antoine f.
+Coffee machine by Dovydas Alytas. Bosch Kettle by Sepehr Abbasi.
+Hemkomst Cookware Set by Jair Del Real. Glass by Ján Staňo.
+Computer equipment by Demycs, sherhn, Free Flow and Aleksander Aleksandrowicz.
+Bathroom accessories by M.A.B 3D, Jan Hecl and Future/Past Creatives.
+Potted Olive Tree Plant by Joyble.
+Olive tree by Tomasz Czerniak, Meyer Lemon Tree by polygoniq Preisler.
+Abelia grandiflora by Maxtree, Amelanchier lamarcki by Pandora Land.
+GoodHome Seating Set by Waldemar Dad. Indoor Snake Plant by Misk Pixel.
+Chive by Silas Fuchs. Metal jug by Mobolaji_3D Dele-Adelodun.
+Vase and plant artificial arrangement-01 by jhon maycon.
+Clothes rack by Priscila de Melo. Modern-Regal-Men, Men Closet and Closet-LadySet by Elyas Faridzadeh.
+Folded garment stack by antoine f. Cream Handbag by hd poly.
+
+Poly Haven / CC0, https://polyhaven.com/
+Rico Cilliers, James Ray Cock, Kuutti Siitonen, Amal Kumar and contributing artists.
+Selected decor, tableware, fruit, planting, desk items, walnut veneer and the Suburban Garden HDRI.
+Additional surface maps from ambientCG and Poliigon, selected from the owner's library.
+
+Poly Haven veneers
+https://polyhaven.com/a/walnut_veneer_02
+https://polyhaven.com/a/smoked_walnut_veneer
+https://polyhaven.com/a/black_walnut_veneer_02
+
+Typography
+Frank Ruhl Libre by Yanek Iontef, SIL Open Font License
+https://github.com/google/fonts/tree/main/ofl/frankruhllibre
+Assistant by Adobe Systems Inc. and Ben Nathan, SIL Open Font License
+https://github.com/google/fonts/tree/main/ofl/assistant
+Both licences are included with the font files.
+
+Wall art and prints from The Cleveland Museum of Art, Open Access, CC0
+https://www.clevelandart.org/open-access
+Framing and crops have been chosen for these rooms.
+
+Villerville Seen from Le Ratier, 1855. Charles François Daubigny (French, 1817–1878). Oil on fabric
+https://www.clevelandart.org/art/1951.323
+
+Flüelen, from the Lake of Lucerne, 1845. Joseph Mallord William Turner (British, 1775–1851). Watercolor with gouache and scratch-away
+https://www.clevelandart.org/art/1954.129
+
+Seascape with Open Sky, 1860. Eugène Boudin (French, 1824–1898). Pastel on gray wove paper mounted on thin paperboard
+https://www.clevelandart.org/art/2020.116
+
+The Whirlpools of Awa, 1857. Utagawa Hiroshige (Japanese, 1797–1858). One of a triptych of color woodblock prints
+https://www.clevelandart.org/art/1930.183.c
+
+The Rabbits, 1893. Henri Charles Guérard (French, 1846–1897). Woodcut
+https://www.clevelandart.org/art/1992.243
+
+With the Dot, 1916. Paul Klee (German, 1879–1940). Pen and black ink
+https://www.clevelandart.org/art/1961.50
+
+Carnival in the Snow, 1923. Paul Klee (German, 1879–1940). Watercolor
+https://www.clevelandart.org/art/1969.46
+
+South Wind, Clear Sky, from Thirty-Six Views of Mount Fuji (冨嶽三十六景　凱風快晴), early 1830s. Katsushika Hokusai (Japanese, 1760–1849). Color woodblock print
+https://www.clevelandart.org/art/1930.189
+
+Pine Groves of Miho in Suruga, from the series Thirty-six Views of Mount Fuji, 1858. Utagawa Hiroshige (Japanese, 1797–1858). Color woodblock print, ink and color on paper
+https://www.clevelandart.org/art/1985.319
+
+Mountain and River on the Kiso Road, 1857. Utagawa Hiroshige (Japanese, 1797–1858). One of a triptych of color woodblock prints
+https://www.clevelandart.org/art/1930.180.b
+
+Sudden Shower over Shin-Ōhashi Bridge and Atake, from One Hundred Famous Views of Edo, 1857. Utagawa Hiroshige (Japanese, 1797–1858). Color woodblock print
+https://www.clevelandart.org/art/1921.318
+
+Meguro Drum Bridge and Sunset Hill, from One Hundred Views of Famous Places in Edo (名所江戸百景　目黒太鼓橋夕日の岡), 1857. Utagawa Hiroshige (Japanese, 1797–1858). Color woodblock print
+https://www.clevelandart.org/art/1924.971
+
+Footpath in the Woods, 1882–84. Paul Cezanne (French, 1839–1906). Watercolor and graphite on modern laid paper
+https://www.clevelandart.org/art/2021.165
+
